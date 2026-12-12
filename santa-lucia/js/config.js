@@ -5,7 +5,7 @@ window.CONFIG = {
   PROVINCIA: 'Tocache',
 
   // URL de la aplicación web de Apps Script (termina en /exec). Ver README, paso 3.
-  API_URL: 'PEGAR_AQUI_LA_URL_DE_APPS_SCRIPT',
+  API_URL: 'https://script.google.com/macros/s/AKfycbyzCJYi214p22WfWH8bIltC45tbIEhvuRME95yf_FNa48iJizgiGKVEJU7zzXdvU78/exec',
 
   // Hemoglobina de cada visita:
   //  'combinada' = vis_tamizaje_hmg_res si existe; si no, vis_hmg_inicio
