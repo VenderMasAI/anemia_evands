@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Anemia · Santa Lucía</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/logica.js"></script>
+</head>
+<body>
+
+  <!-- Acceso -->
+  <section id="login" class="login">
+    <form id="form-login" class="login-caja">
+      <h1>Seguimiento de anemia</h1>
+      <p class="sub"><span class="js-distrito">Santa Lucía</span> · Provincia de Tocache</p>
+      <label for="clave">Contraseña del equipo</label>
+      <input id="clave" type="password" autocomplete="current-password" required>
+      <button type="submit" id="btn-entrar">Entrar</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- Dashboard -->
+  <div id="app" hidden>
+    <header class="cabecera">
+      <div>
+        <h1>Anemia · <span class="js-distrito">Santa Lucía</span></h1>
+        <p class="sub" id="info-datos"></p>
+      </div>
+      <div class="acciones">
+        <button id="btn-actualizar" class="sec">Actualizar datos</button>
+        <button id="btn-salir" class="sec">Salir</button>
+      </div>
+    </header>
+
+    <form class="filtros" id="filtros" aria-label="Filtros">
+      <label>Ámbito
+        <select id="f-ccpp"></select>
+      </label>
+      <label>Beneficiario
+        <select id="f-tipo">
+          <option value="todos">Todos</option>
+          <option value="nino">Niños/as (6-59 meses)</option>
+          <option value="gestante">Gestantes</option>
+        </select>
+      </label>
+      <label>Agente
+        <select id="f-agente"></select>
+      </label>
+      <label>Visitas desde
+        <input type="date" id="f-desde">
+      </label>
+      <label>hasta
+        <input type="date" id="f-hasta">
+      </label>
+      <button type="button" id="btn-limpiar" class="sec">Limpiar</button>
+    </form>
+
+    <nav class="pestanas" role="tablist">
+      <button role="tab" data-tab="resumen" aria-selected="true">Resumen</button>
+      <button role="tab" data-tab="resultados">Resultados</button>
+      <button role="tab" data-tab="evolucion">Evolución</button>
+      <button role="tab" data-tab="impacto">Impacto</button>
+      <button role="tab" data-tab="agentes">Agentes</button>
+      <button role="tab" data-tab="alertas">Alertas <span id="n-alertas" class="insignia"></span></button>
+      <button role="tab" data-tab="revisar">Revisar datos <span id="n-revisar" class="insignia gris"></span></button>
+    </nav>
+
+    <main>
+      <section id="tab-resumen" class="panel"></section>
+      <section id="tab-resultados" class="panel" hidden></section>
+      <section id="tab-evolucion" class="panel" hidden></section>
+      <section id="tab-impacto" class="panel" hidden></section>
+      <section id="tab-agentes" class="panel" hidden></section>
+      <section id="tab-alertas" class="panel" hidden></section>
+      <section id="tab-revisar" class="panel" hidden></section>
+    </main>
+
+    <footer class="pie">
+      Criterios MINSA a menos de 1 000 msnm (sin ajuste por altitud). Niños/as 6-59 meses y gestantes: anemia si Hb &lt; 11 g/dL
+      (gestante 2.º trimestre &lt; 10.5). Severa &lt; 7 · Moderada 7-9.9 · Leve 10 hasta el corte. Por privacidad solo se muestran alias.
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
