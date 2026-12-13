@@ -18,7 +18,7 @@ window.CONFIG = {
       nombre: 'Uchiza',
       // Pegue aquí la URL /exec del Apps Script del Sheet de Uchiza (README, "Agregar Uchiza").
       // Mientras esté vacía, la pestaña Uchiza muestra un aviso.
-      API_URL: '',
+      API_URL: 'https://script.google.com/macros/s/AKfycbxvIGQf5M6I5zOse57s1krb1JqafxnJq7OdP7VAyCHfu8PqWm6S5oMDHzxDpyCgGbB0/exec',
       ALTITUD_MSNM: 544
     }
   ],
