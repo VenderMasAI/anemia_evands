@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Anemia · Tocache</title>
+  <link rel="stylesheet" href="css/estilos.css?v=5.2">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="js/config.js?v=5.2"></script>
+  <script src="js/logica.js?v=5.2"></script>
+</head>
+<body>
+
+  <!-- Acceso: una sola contraseña para todas las localidades -->
+  <section id="login" class="login">
+    <form id="form-login" class="login-caja">
+      <h1>Seguimiento de anemia</h1>
+      <p class="sub"><span class="js-distrito">Santa Lucía y Uchiza</span> · Provincia de Tocache</p>
+      <label for="clave">Contraseña del equipo</label>
+      <input id="clave" type="password" autocomplete="current-password" required>
+      <button type="submit" id="btn-entrar">Entrar</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- Dashboard -->
+  <div id="app" hidden>
+    <header class="cabecera">
+      <div>
+        <h1>Anemia · <span class="js-distrito"></span></h1>
+        <p class="sub" id="info-datos"></p>
+      </div>
+      <div class="acciones">
+        <button id="btn-actualizar" class="sec" title="Volver a leer el Google Sheet">↻ Recargar datos</button>
+        <button id="btn-imprimir" class="sec" title="Informe con los filtros aplicados. En la ventana de impresión elija 'Guardar como PDF'">Imprimir informe (PDF)</button>
+        <button id="btn-salir" class="sec">Salir</button>
+      </div>
+    </header>
+
+    <nav id="localidades" class="localidades" role="tablist" aria-label="Localidad"></nav>
+
+    <div id="cab-informe" class="cab-informe"></div>
+
+    <div id="aviso-localidad" class="panel-aviso" hidden></div>
+
+    <div id="contenido">
+      <nav class="tableros" role="tablist" aria-label="Tablero">
+        <button type="button" role="tab" data-tablero="impacto"><b>Impacto</b><small>¿Qué se logró?</small></button>
+        <button type="button" role="tab" data-tablero="seguimiento"><b>Seguimiento</b><small>¿Cómo va y qué hago esta semana?</small></button>
+      </nav>
+      <form class="filtros" id="filtros" aria-label="Filtros">
+        <label>Ámbito
+          <select id="f-ccpp"></select>
+        </label>
+        <label class="f-principal">Beneficiario (de más a menos visitas)
+          <select id="f-benef"></select>
+        </label>
+        <label>Grupo
+          <select id="f-tipo">
+            <option value="todos">Todos</option>
+            <option value="nino">Niños/as (6-59 meses)</option>
+            <option value="gestante">Gestantes</option>
+          </select>
+        </label>
+        <label>Agente
+          <select id="f-agente"></select>
+        </label>
+        <label>Visitas desde
+          <input type="date" id="f-desde">
+        </label>
+        <label>hasta
+          <input type="date" id="f-hasta">
+        </label>
+        <button type="button" id="btn-limpiar" class="sec">Limpiar</button>
+      </form>
+
+      <nav class="pestanas" role="tablist" data-de="impacto">
+        <button role="tab" data-tab="resumen" aria-selected="true">Resumen</button>
+        <button role="tab" data-tab="influye">Qué influyó</button>
+        <button role="tab" data-tab="beneficiarios">Beneficiarios</button>
+        <button role="tab" data-tab="resultados">Resultados</button>
+        <button role="tab" data-tab="evolucion">Evolución</button>
+        <button role="tab" data-tab="impacto">Impacto</button>
+        <button role="tab" data-tab="agentes">Agentes</button>
+        <button role="tab" data-tab="alertas">Alertas <span id="n-alertas" class="insignia"></span></button>
+        <button role="tab" data-tab="revisar">Revisar datos <span id="n-revisar" class="insignia gris"></span></button>
+      </nav>
+
+      <nav class="pestanas" role="tablist" data-de="seguimiento" hidden>
+        <button role="tab" data-tab="comova">Cómo va</button>
+        <button role="tab" data-tab="tratamiento">Tratamiento</button>
+        <button role="tab" data-tab="alimentos">Alimentos <span id="n-alimentos" class="insignia"></span></button>
+        <button role="tab" data-tab="semana">Qué hacer esta semana <span id="n-semana" class="insignia"></span></button>
+      </nav>
+
+      <div id="benef-elegido" class="benef-elegido" hidden></div>
+
+      <main>
+        <section id="tab-resumen" class="panel" data-titulo="Resumen"></section>
+        <section id="tab-influye" class="panel" data-titulo="Qué influyó" hidden></section>
+        <section id="tab-beneficiarios" class="panel" data-titulo="Beneficiarios" hidden></section>
+        <section id="tab-resultados" class="panel" data-titulo="Resultados" hidden></section>
+        <section id="tab-evolucion" class="panel" data-titulo="Evolución" hidden></section>
+        <section id="tab-impacto" class="panel" data-titulo="Impacto" hidden></section>
+        <section id="tab-agentes" class="panel" data-titulo="Agentes" hidden></section>
+        <section id="tab-alertas" class="panel" data-titulo="Alertas" hidden></section>
+        <section id="tab-revisar" class="panel" data-titulo="Revisar datos" hidden></section>
+        <section id="tab-comova" class="panel" data-titulo="Seguimiento: cómo va la intervención" hidden></section>
+        <section id="tab-tratamiento" class="panel" data-titulo="Seguimiento: tratamiento de la anemia" hidden></section>
+        <section id="tab-alimentos" class="panel" data-titulo="Seguimiento: entrega de alimentos" hidden></section>
+        <section id="tab-semana" class="panel" data-titulo="Seguimiento: qué hacer esta semana" hidden></section>
+      </main>
+    </div>
+
+    <footer class="pie">
+      <span id="pie-criterios"></span> Hb de cada visita: vis_tamizaje_hmg_res; último tamizaje: hoja Alimentos.
+      Uso exclusivo del personal del proyecto: las tablas y descargas contienen datos personales. Cada localidad se lee de su propio Google Sheet.
+    </footer>
+  </div>
+
+  <script src="js/app.js?v=5.2"></script>
+</body>
+</html>
