@@ -10,7 +10,7 @@ window.CONFIG = {
       id: 'santa-lucia',
       nombre: 'Santa Lucía',
       // URL de la aplicación web de Apps Script del Sheet de Santa Lucía (termina en /exec)
-      API_URL: 'https://script.google.com/macros/s/AKfycbyzCJYi214p22WfWH8bIltC45tbIEhvuRME95yf_FNa48iJizgiGKVEJU7zzXdvU78/exec',
+      API_URL: 'https://script.google.com/macros/s/AKfycbyrRW64A7klZH4pYrqQ0rLLiL9tzllrP9RcAS_bRvlSaarTHGQ68lnf3vqlNMEY7fpE/exec',
       ALTITUD_MSNM: 500,
       AJUSTE_ALTITUD: 0.4   // g/dL que la NTS 213 resta a la Hb medida entre 500 y 999 msnm
     },
