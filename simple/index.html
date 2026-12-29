@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Papillas y chocolates · Resultado</title>
+  <link rel="stylesheet" href="simple.css?v=1">
+  <!-- Mismas URLs, contraseña y reglas del dashboard completo -->
+  <script src="../js/config.js?v=5.2"></script>
+  <script src="../js/logica.js?v=5.2"></script>
+  <script src="resultado.js?v=1"></script>
+</head>
+<body>
+  <form id="login" class="login">
+    <h1>Papillas y chocolates</h1>
+    <p>Resultado en los niños y niñas · Provincia de Tocache</p>
+    <label for="clave">Contraseña del equipo</label>
+    <input id="clave" type="password" autocomplete="current-password" required>
+    <button type="submit" id="entrar">Entrar</button>
+    <p id="error" class="error" role="alert"></p>
+  </form>
+
+  <div id="app" hidden>
+    <header>
+      <div>
+        <h1>Papillas y chocolates en <span id="lugar"></span></h1>
+        <p id="fecha" class="suave"></p>
+      </div>
+      <nav id="localidades" aria-label="Localidad"></nav>
+    </header>
+    <main id="contenido"></main>
+    <footer>
+      <button type="button" id="imprimir">Imprimir o guardar PDF</button>
+      <button type="button" id="recargar">Volver a leer los datos</button>
+      <button type="button" id="salir">Salir</button>
+      <a href="../">Ver el dashboard completo</a>
+      <p class="suave">Contiene datos personales: solo para el personal del proyecto.</p>
+    </footer>
+  </div>
+  <script src="simple.js?v=1"></script>
+</body>
+</html>
